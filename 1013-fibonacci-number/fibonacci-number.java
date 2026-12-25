@@ -1,12 +1,20 @@
-class Solution { 
-    int result = 0;
+class Solution {
     public int fib(int n) {
+        // hashmap memoization approach
+
+        Map<Integer, Integer> memo = new HashMap<>();
+
         if (n <= 1)
             return n;
 
-        if (n >= 2) {
-            result = fib(n - 1) + fib(n - 2);
+        if (memo.containsKey(n)) {
+            return memo.get(n);
         }
+        // computing recusively and store in map.
+
+        int result = fib(n - 1) + fib(n - 2);
+        memo.put(n, result);
+
         return result;
     }
 }
